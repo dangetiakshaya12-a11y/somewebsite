@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>💌 For Amma — A Scrapbook of Love & Memories 💗</title>
+  <meta name="description" content="A personal, handcrafted digital memory scrapbook made with love for Amma's birthday.">
+  
+  <!-- Google Fonts: Caveat, Dancing Script, Kalam, Poppins, Noto Sans Telugu -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Dancing+Script:wght@600;700&family=Kalam:wght@400;700&family=Noto+Sans+Telugu:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&family=Sacramento&display=swap" rel="stylesheet">
+  
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="scrapbook-body">
+  
+  <!-- Paper Texture & Craft Background Overlay -->
+  <div class="scrapbook-texture-overlay" aria-hidden="true"></div>
+  <div id="ambient-bg" class="ambient-bg" aria-hidden="true"></div>
+  <canvas id="sparkle-canvas" class="sparkle-canvas" aria-hidden="true"></canvas>
+
+  <!-- Top Floating Controls: Music & Phone Scanner / QR Code -->
+  <div class="top-bar-controls">
+    <button id="qr-toggle-btn" class="top-control-btn qr-toggle-btn" title="Scan with phone to open" aria-label="Open on Phone QR Code">
+      <span class="ctrl-icon">📱</span>
+      <span class="ctrl-label">Open on Phone</span>
+    </button>
+    <button id="music-toggle-btn" class="top-control-btn music-toggle-btn" title="Play gentle birthday melody" aria-label="Toggle music">
+      <span class="ctrl-icon" id="music-icon">🎵</span>
+      <span class="ctrl-label">Music</span>
+    </button>
+  </div>
+
+  <!-- Main Multi-Page Scrapbook Container -->
+  <main class="app-container">
+    
+    <!-- ==========================================
+         PAGE 1: SECRET SCRAPBOOK INTRO (PASSWORD)
+         ========================================== -->
+    <section id="page-1" class="page-view active" aria-labelledby="p1-heading">
+      <div class="scrapbook-card intro-scrapbook-card animate-fade-scale">
+        
+        <!-- Washi Tape & Stamp Top -->
+        <div class="washi-tape tape-top-center washi-pink-stripe"></div>
+        <div class="stamp-decor stamp-top-right">
+          <span class="stamp-inner">SPECIAL DELIVERY 💌</span>
+        </div>
+
+        <div class="scrapbook-badge-wrap">
+          <div class="wax-seal-container">
+            <div class="wax-seal">
+              <span class="seal-icon">❤️</span>
+            </div>
+            <div class="seal-glow-ring"></div>
+          </div>
+        </div>
+
+        <h1 id="p1-heading" class="handwritten-title scrapbook-main-title">💌 A Little Something for Amma</h1>
+        
+        <div class="scrapbook-note-sticky paper-note-intro">
+          <p class="handwritten-note-text">
+            Before you continue...<br>
+            <span class="highlight-pink">promise you'll smile. 💗</span>
+          </p>
+          <span class="paper-clip-decor">📎</span>
+        </div>
+
+        <div class="password-box">
+          <label for="password-input" class="password-label">🔐 Enter the secret password to open</label>
+          <div class="input-glow-wrapper">
+            <input 
+              type="password" 
+              id="password-input" 
+              class="pass-input" 
+              placeholder="••••" 
+              maxlength="10" 
+              autocomplete="off"
+              inputmode="numeric"
+              aria-describedby="pass-error-msg"
+            />
+          <!-- Interactive On-Screen Number Keypad -->
+          <div class="numeric-keypad" id="numeric-keypad" role="group" aria-label="PIN Keypad">
+            <button type="button" class="keypad-btn" data-key="1">1</button>
+            <button type="button" class="keypad-btn" data-key="2">2</button>
+            <button type="button" class="keypad-btn" data-key="3">3</button>
+            <button type="button" class="keypad-btn" data-key="4">4</button>
+            <button type="button" class="keypad-btn" data-key="5">5</button>
+            <button type="button" class="keypad-btn" data-key="6">6</button>
+            <button type="button" class="keypad-btn" data-key="7">7</button>
+            <button type="button" class="keypad-btn" data-key="8">8</button>
+            <button type="button" class="keypad-btn" data-key="9">9</button>
+            <button type="button" class="keypad-btn action-key" data-key="clear" title="Clear / Backspace" aria-label="Backspace">⌫</button>
+            <button type="button" class="keypad-btn" data-key="0">0</button>
+            <button type="button" class="keypad-btn action-key heart-key" data-key="enter" title="Unlock" aria-label="Unlock">💌</button>
+          </div>
+
+          <button id="btn-unlock" class="primary-btn pulse-hover">
+            <span>📖 Open Memory Book</span>
+          </button>
+
+          <p id="pass-error-msg" class="error-feedback" aria-live="polite"></p>
+        </div>
+
+        <p class="hint-text">Hint: A very special date 💕 (1208)</p>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         PAGE 2: DO YOU WANT TO SEE MOM?
+         ========================================== -->
+    <section id="page-2" class="page-view" aria-labelledby="p2-heading">
+      <div class="scrapbook-card page-card animate-fade-scale">
+        <div class="washi-tape tape-top-left washi-gold-dots"></div>
+        
+        <div class="card-icon-bubble">
+          <span class="bouncing-emoji">👀💕</span>
+        </div>
+
+        <h1 id="p2-heading" class="page-title scrapbook-heading">Do you want to see Mom? 👀💕</h1>
+        <p class="sweet-subtitle">Careful... this memory album contains an unreasonable amount of love. 💗</p>
+
+        <div class="interactive-choice-zone" id="choice-zone">
+          <button id="btn-want-yes" class="primary-btn yes-choice-btn pulse-hover">
+            <span>YES, I DO! 💗</span>
+          </button>
+          
+          <button id="btn-want-no" class="secondary-btn runaway-btn">
+            <span>NO 🙈</span>
+          </button>
+        </div>
+
+        <p id="no-reaction-msg" class="playful-feedback" aria-live="polite"></p>
+        <div class="doodle-heart-bottom">❤️ 🌸 ✨</div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         PAGE 3: FUNNY ANGRY MOM SCREEN
+         ========================================== -->
+    <section id="page-3" class="page-view" aria-labelledby="p3-heading">
+      <div class="scrapbook-card page-card angry-scrapbook-card animate-fade-scale">
+        <div class="washi-tape tape-top-right washi-rose-check"></div>
+        
+        <div class="angry-mom-avatar-wrap">
+          <div class="angry-steam-left">💨</div>
+          <div class="angry-face-emoji" id="angry-emoji">😡</div>
+          <div class="angry-steam-right">💨</div>
+        </div>
+
+        <h1 id="p3-heading" class="page-title highlight-anger">Ohhh! So you REALLY want to see Mom?</h1>
+        
+        <div class="angry-dialogue-box">
+          <p class="dialogue-line">First you click YES... and now you're getting curious? 😤😂❤️</p>
+          <p class="dialogue-prompt">Do you REALLY want to continue? 👀</p>
+        </div>
+
+        <button id="btn-dare-yes" class="primary-btn fiery-pink-btn pulse-hover">
+          <span>YES, I DARE! 💕</span>
+        </button>
+
+        <div class="doodle-flowers-decor">🌸 🌿 🌸</div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         PAGE 4: HANDWRITTEN TELUGU LETTER ON PARCHMENT
+         ========================================== -->
+    <section id="page-4" class="page-view" aria-labelledby="p4-heading">
+      <div class="letter-card-container animate-fade-scale">
+        
+        <!-- Scrapbook Tape & Floral Accents -->
+        <div class="washi-tape tape-top-center washi-floral"></div>
+        <div class="pressed-flower-decor flower-top-left">🌸</div>
+        <div class="pressed-flower-decor flower-top-right">🌺</div>
+        <div class="pressed-flower-decor flower-bottom-right">✨</div>
+
+        <div class="letter-header-decor">
+          <h1 id="p4-heading" class="handwritten-title letter-main-title">💌 For My Dearest Amma</h1>
+          <div class="letter-sub-divider">
+            <span class="divider-line"></span>
+            <span class="divider-heart">💖</span>
+            <span class="divider-line"></span>
+          </div>
+        </div>
+
+        <div class="letter-paper-scroll" id="letter-content">
+          
+          <div class="letter-hero-blessing">
+            <p class="telugu-highlight-title">💗 నా ప్రపంచానికి పుట్టినరోజు శుభాకాంక్షలు అమ్మా 💗</p>
+          </div>
+
+          <div class="letter-body-telugu">
+            <p class="letter-paragraph">
+              Happy Birthday to you, అమ్మా! 🎂❤️<br>
+              మా ఇంటికి నువ్వే యజమాని…<br>
+              మా ఇంటికి నువ్వే బలం…<br>
+              నా జీవితానికి నువ్వే అందమైన కారణం. 🥹💕
+            </p>
+
+            <p class="letter-paragraph">
+              నేను ఇంత సంతోషంగా, హ్యాపీగా ఉన్నానంటే<br>
+              అది నీ వల్లే అమ్మా.<br>
+              నువ్వు అంటే నాకు చాలా చాలా ఇష్టం. ❤️
+            </p>
+
+            <p class="letter-paragraph">
+              కొన్నిసార్లు నువ్వు నన్ను తిట్టినప్పుడు<br>
+              నాకు చాలా ఇరిటేటింగ్గా ఉంటుంది… 😤😂<br>
+              “ఎందుకమ్మా ఇంతగా అరుస్తున్నావు?” అనిపిస్తుంది.<br>
+              కానీ నిజం చెప్పాలంటే…<br>
+              ఆ తిట్లు కూడా వినకపోతే నా మనసు కుదుటపడదు.<br>
+              ఎందుకంటే ఆ తిట్లలో కూడా<br>
+              నా మీద నీ ప్రేమే దాగి ఉంటుంది. ❤️
+            </p>
+
+            <p class="letter-paragraph">
+              నీ ప్రతి అరుపు కూడా<br>
+              నా చెవుల్లో తేనె పోసినట్టే ఉంటుంది… 😭😂❤️<br>
+              ఎందుకంటే నువ్వు అరుస్తున్నావంటే<br>
+              అది కూడా నా గురించే కదా!
+            </p>
+
+            <p class="letter-paragraph">
+              నేను ఏది అడిగినా<br>
+              నా కంటే ముందే ఆలోచించి కొనిపెడతావు. 🥹<br>
+              రాసుకోవడానికి పలక ఇచ్చావు,<br>
+              పూసుకోవడానికి మేకప్ కిట్ ఇచ్చావు… 💄😂<br>
+              నాకు కావాల్సిన ప్రతి చిన్న విషయాన్ని<br>
+              నీకు చేతనైనంతగా ఇచ్చావు.
+            </p>
+
+            <p class="letter-paragraph">
+              అమ్మా…<br>
+              నువ్వు లేకపోతే నేను అసలు ఉండలేను.<br>
+              నువ్వు నా అమ్మ మాత్రమే కాదు,<br>
+              నా సంతోషం, నా బలం, నా safe place,<br>
+              నా మొదటి బెస్ట్ ఫ్రెండ్. ❤️
+            </p>
+
+            <p class="letter-paragraph">
+              నేను ఎప్పుడూ చెప్పకపోయినా,<br>
+              నా ప్రతి నవ్వు వెనుక నువ్వున్నావు.<br>
+              నా ప్రతి విజయానికి నీ కష్టం ఉంది.<br>
+              నా జీవితంలో నేను ఎంత దూరం వెళ్లినా,<br>
+              నా మొదటి అడుగు మాత్రం నీ చేతిని పట్టుకునే మొదలైంది. 🥹💗
+            </p>
+
+            <p class="letter-paragraph">
+              అందుకే అమ్మా…<br>
+              ఈరోజు నీ పుట్టినరోజున ఒక్కటే చెప్తున్నాను—
+            </p>
+
+            <div class="letter-golden-quote">
+              <p>
+                నువ్వు ఎప్పుడూ ఇలాగే నవ్వుతూ,<br>
+                ఆరోగ్యంగా, సంతోషంగా ఉండాలి.<br>
+                నీ ముఖంలో ఉన్న ఆ నవ్వు ఎప్పటికీ తగ్గకూడదు.<br>
+                నన్ను ఎంత తిట్టినా, ఎంత అరిచినా…<br>
+                నువ్వు మాత్రం ఎప్పటికీ నా అమ్మగానే ఉండాలి. ❤️
+              </p>
+            </div>
+
+            <div class="letter-climax-english">
+              <p class="english-bold-love">I LOVE YOU SO MUCH, AMMA! 🫶🏻💗</p>
+              <p class="birthday-banner-text">🎂 HAPPY BIRTHDAY, MY DEAREST AMMA! 🎂</p>
+            </div>
+
+            <div class="letter-footer-note">
+              <p class="world-text">నువ్వే నా ప్రపంచం. ❤️</p>
+              <p class="world-subtext">నువ్వు లేకుండా నా ప్రపంచం అసంపూర్ణం. 💕</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="letter-action-footer">
+          <button id="btn-letter-done" class="primary-btn done-btn pulse-hover">
+            <span>💗 Done</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         CINEMATIC MEMORY TRANSITION INTERSTITIAL
+         ========================================== -->
+    <div id="memory-transition-overlay" class="memory-transition-overlay" aria-hidden="true">
+      <div class="transition-dialog-card animate-fade-scale">
+        <div class="floating-camera-icon">📸✨</div>
+        <h2 class="transition-text">Now let me show you some of my favorite memories... 📸</h2>
+        <div class="transition-dots">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==========================================
+         PAGE 5: HANGING POLAROID MEMORIES SCRAPBOOK
+         ========================================== -->
+    <section id="page-5" class="page-view" aria-labelledby="p5-heading">
+      <div class="scrapbook-wall-container animate-fade-scale">
+        
+        <!-- Teaser Card before full wall reveal -->
+        <div id="memories-teaser" class="memories-teaser-card">
+          <div class="teaser-icon">💌</div>
+          <h2 class="teaser-heading">Wait... I have something to show you. 💌</h2>
+          <p class="teaser-sub">Opening our memory album...</p>
+        </div>
+
+        <!-- Hanging Wall Stage (Revealed after teaser) -->
+        <div id="hanging-memories-stage" class="hanging-memories-stage" style="display: none;">
+          
+          <!-- Scrapbook Wall Header & Notes -->
+          <div class="scrapbook-wall-header">
+            <div class="washi-tape tape-center washi-blush"></div>
+            <h1 id="p5-heading" class="scrapbook-hero-title">💖 Memory Scrapbook Wall 💖</h1>
+            <p class="scrapbook-wall-desc">Handcrafted memories pinned with love & wooden clothespins ✨</p>
+          </div>
+
+          <!-- ==========================================
+               CHAPTER 1: OUR LITTLE WORLD (Real Family Photos)
+               ========================================== -->
+          <div class="scrapbook-chapter chapter-real-memories">
+            
+            <div class="chapter-badge">
+              <div class="washi-tape washi-mini washi-gold"></div>
+              <h2 class="chapter-title">OUR LITTLE WORLD 💗</h2>
+              <p class="chapter-subtitle">Some moments become memories... and some memories become home.</p>
+            </div>
+
+            <!-- Hanging String Stage 1 -->
+            <div class="hanging-twine-container">
+              
+              <!-- Realistic Twine / Wire across screen with hanging sag -->
+              <svg class="hanging-wire-svg" viewBox="0 0 1000 80" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M 0,20 Q 250,55 500,35 T 1000,25" class="wire-path" />
+                <circle cx="20" cy="21" r="5" class="wire-pin" />
+                <circle cx="980" cy="26" r="5" class="wire-pin" />
+              </svg>
+
+              <!-- Clustered Hanging Items -->
+              <div class="hanging-items-wrapper">
+                
+                <!-- Little Handwritten Pinned Note 1 -->
+                <div class="pinned-sticky-note note-1 tilt-n3">
+                  <div class="wooden-clothespin peg-top-center">
+                    <span class="peg-wood"></span>
+                    <span class="peg-metal-spring"></span>
+                  </div>
+                  <div class="washi-tape washi-strip-tape washi-pink-dots"></div>
+                  <p class="handwritten-sticky-text">Home is wherever you are. 🏡❤️</p>
+                  <span class="doodle-star">✨</span>
+                </div>
+
+                <!-- MAIN REAL FAMILY POLAROID (photo1.jpg) -->
+                <div class="hanging-polaroid-item polaroid-real tilt-n4" id="card-photo-1" tabindex="0" role="button" aria-label="View photo: That smile">
+                  <!-- Wooden Peg Clothespin holding photo -->
+                  <div class="wooden-clothespin peg-top-center">
+                    <span class="peg-wood"></span>
+                    <span class="peg-metal-spring"></span>
+                  </div>
+                  <div class="washi-tape washi-corner washi-rose"></div>
+                  <div class="heart-sticker sticker-top-right">💗</div>
+
+                  <div class="polaroid-inner-frame">
+                    <div class="polaroid-photo-wrapper">
+                      <img 
+                        src="assets/images/photo1.jpg" 
+                        alt="Real Family Memory - Our Little World" 
+                        class="polaroid-image" 
+                        id="img-photo1"
+                        onerror="this.onerror=null; this.src='assets/images/default_photo1.svg';"
+                      />
+                      <div class="photo-vignette"></div>
+                      <div class="tap-zoom-hint">🔍 Tap to expand</div>
+                    </div>
+
+                    <div class="polaroid-handwritten-caption">
+                      <p class="polaroid-text">That smile ❤️</p>
+                      <p class="polaroid-subtext">One of my favorite days ✨</p>
+                    </div>
+                  </div>
+
+                  <!-- Change photo option badge -->
+                  <label class="replace-photo-badge" title="Tap to replace with another photo">
+                    📷 Change Photo
+                    <input type="file" accept="image/*" class="custom-file-input" data-target="img-photo1" />
+                  </label>
+                </div>
+
+                <!-- Little Handwritten Pinned Note 2 -->
+                <div class="pinned-sticky-note note-2 tilt-p4">
+                  <div class="wooden-clothespin peg-top-center">
+                    <span class="peg-wood"></span>
+                    <span class="peg-metal-spring"></span>
+                  </div>
+                  <p class="handwritten-sticky-text">Us. Always. 🫶🏻</p>
+                  <span class="heart-sticker mini-heart">💖</span>
+                </div>
+
+              </div>
+            </div>
+          </div>
+
+          <!-- ==========================================
+               CHAPTER 2: OUR MEMORIES, WITH A LITTLE MAGIC (Anime/Art Version)
+               ========================================== -->
+          <div class="scrapbook-chapter chapter-magic-memories">
+            
+            <div class="chapter-badge magic-badge">
+              <div class="washi-tape washi-mini washi-pink-stripe"></div>
+              <h2 class="chapter-title">OUR MEMORIES, WITH A LITTLE MAGIC ✨</h2>
+              <p class="chapter-subtitle">Reimagined with fairytale wonder, but the love is 100% real.</p>
+            </div>
+
+            <!-- Hanging String Stage 2 -->
+            <div class="hanging-twine-container">
+              
+              <!-- Wire SVG 2 -->
+              <svg class="hanging-wire-svg" viewBox="0 0 1000 80" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M 0,25 Q 300,60 600,30 T 1000,20" class="wire-path" />
+                <circle cx="20" cy="26" r="5" class="wire-pin" />
+                <circle cx="980" cy="21" r="5" class="wire-pin" />
+              </svg>
+
+              <!-- Clustered Hanging Items -->
+              <div class="hanging-items-wrapper">
+                
+                <!-- Little Handwritten Pinned Note 3 -->
+                <div class="pinned-sticky-note note-3 tilt-n2">
+                  <div class="wooden-clothespin peg-top-center">
+                    <span class="peg-wood"></span>
+                    <span class="peg-metal-spring"></span>
+                  </div>
+                  <p class="handwritten-sticky-text">Forever my Amma 💗</p>
+                  <span class="doodle-flower">🌸</span>
+                </div>
+
+                <!-- ANIME / ART POLAROID (photo2.jpg) -->
+                <div class="hanging-polaroid-item polaroid-magic tilt-p3" id="card-photo-2" tabindex="0" role="button" aria-label="View photo: Magic memories">
+                  <!-- Wooden Peg Clothespin holding photo -->
+                  <div class="wooden-clothespin peg-top-center">
+                    <span class="peg-wood"></span>
+                    <span class="peg-metal-spring"></span>
+                  </div>
+                  <div class="washi-tape washi-corner washi-gold"></div>
+                  <div class="sparkle-sticker sticker-top-left">✨</div>
+
+                  <div class="polaroid-inner-frame">
+                    <div class="polaroid-photo-wrapper">
+                      <img 
+                        src="assets/images/photo2.jpg" 
+                        alt="Anime Family Memory - With A Little Magic" 
+                        class="polaroid-image" 
+                        id="img-photo2"
+                        onerror="this.onerror=null; this.src='assets/images/default_photo2.svg';"
+                      />
+                      <div class="photo-vignette"></div>
+                      <div class="tap-zoom-hint">🔍 Tap to expand</div>
+                    </div>
+
+                    <div class="polaroid-handwritten-caption">
+                      <p class="polaroid-text">A little anime magic ✨</p>
+                      <p class="polaroid-subtext">Forever holding your hand 🌸</p>
+                    </div>
+                  </div>
+
+                  <!-- Change photo option badge -->
+                  <label class="replace-photo-badge" title="Tap to replace with another photo">
+                    📷 Change Photo
+                    <input type="file" accept="image/*" class="custom-file-input" data-target="img-photo2" />
+                  </label>
+                </div>
+
+                <!-- Little Handwritten Pinned Note 4 -->
+                <div class="pinned-sticky-note note-4 tilt-n3">
+                  <div class="wooden-clothespin peg-top-center">
+                    <span class="peg-wood"></span>
+                    <span class="peg-metal-spring"></span>
+                  </div>
+                  <p class="handwritten-sticky-text">My safest place in the universe. 💕</p>
+                  <span class="heart-sticker mini-heart">❤️</span>
+                </div>
+
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom Scrapbook Navigation -->
+          <div class="scrapbook-nav-bottom">
+            <button id="btn-memories-next" class="primary-btn pulse-hover">
+              <span>Watch Our Memories 🎞️💗</span>
+            </button>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==========================================
+         MEMORIES VIDEO SECTION: CINEMATIC SCRAPBOOK MOVIE
+         ========================================== -->
+    <section id="page-video" class="page-view" aria-labelledby="video-heading">
+      <div class="scrapbook-card page-card video-scrapbook-card animate-fade-scale">
+        
+        <!-- Washi Tape & Vintage Stamps -->
+        <div class="washi-tape tape-top-center washi-floral"></div>
+        <div class="stamp-decor stamp-top-right">
+          <span class="stamp-inner">FAMILY ARCHIVE 🎞️</span>
+        </div>
+        <div class="pressed-flower-decor flower-top-left">🌸</div>
+
+        <!-- Section Header -->
+        <div class="video-section-header">
+          <div class="film-reel-icon-wrap">
+            <span class="film-icon">🎞️</span>
+            <span class="film-sparkle">✨</span>
+          </div>
+          <h1 id="video-heading" class="handwritten-title video-main-title">🎞️ Our Little Memories</h1>
+          <p class="sweet-subtitle video-subtitle">A few moments I wish I could relive forever... 💗</p>
+        </div>
+
+        <!-- Scrapbook Film & Polaroid Video Theater Frame -->
+        <div class="video-theater-wrapper" id="video-theater-wrapper">
+          
+          <!-- Top Film Perforations Decor -->
+          <div class="film-strip-edge film-strip-top" aria-hidden="true">
+            <span class="sprocket"></span><span class="sprocket"></span><span class="sprocket"></span>
+            <span class="sprocket"></span><span class="sprocket"></span><span class="sprocket"></span>
+            <span class="sprocket"></span><span class="sprocket"></span><span class="sprocket"></span>
+          </div>
+
+          <!-- Corner Stickers & Floating Accents -->
+          <div class="washi-tape washi-corner washi-rose"></div>
+          <div class="heart-sticker video-heart-sticker sticker-top-right">💖</div>
+          <div class="sparkle-sticker video-sparkle-sticker sticker-bottom-left">✨</div>
+          <div class="heart-sticker video-heart-sticker-2 sticker-bottom-right">🌸</div>
+
+          <!-- Video Display & Inner Screen Box -->
+          <div class="video-inner-frame" id="video-inner-frame">
+            
+            <video 
+              id="memories-video" 
+              class="scrapbook-video-element"
+              playsinline
+              webkit-playsinline
+              preload="metadata"
+              poster="assets/images/photo1.jpg"
+              title="Our Family Memories Video"
+            >
+              <source src="assets/video/memories.mp4" type="video/mp4">
+              <source src="assets/video/memories.webm" type="video/webm">
+              <source src="assets/video/memories.mov" type="video/quicktime">
+              Your browser does not support HTML5 video playback.
+            </video>
+
+            <!-- Video Loading & Fallback Notice if file not present -->
+            <div id="video-placeholder-notice" class="video-placeholder-state" style="display: none;">
+              <div class="placeholder-icon">🎬💗</div>
+              <p class="placeholder-title">Amma's Personal Video Ready</p>
+              <p class="placeholder-desc">Place your video at <code>assets/video/memories.mp4</code> or tap below to pick your video file directly:</p>
+              <label class="btn-choose-video-file pulse-hover">
+                <span>📁 Select Video File</span>
+                <input type="file" accept="video/*" id="video-picker-input-fallback" class="hidden-file-input">
+              </label>
+            </div>
+
+            <!-- Soft Pink Glow & Dimming Overlay on End -->
+            <div id="video-ended-overlay" class="video-ended-overlay" aria-hidden="true">
+              <div class="overlay-pink-tint"></div>
+              <div class="floating-hearts-cluster" id="floating-hearts-cluster">
+                <span class="float-h fh-1">💖</span>
+                <span class="float-h fh-2">💗</span>
+                <span class="float-h fh-3">🌸</span>
+                <span class="float-h fh-4">✨</span>
+                <span class="float-h fh-5">💕</span>
+                <span class="float-h fh-6">❤️</span>
+              </div>
+            </div>
+
+            <!-- Center Custom Play Button Overlay -->
+            <div class="video-play-overlay" id="video-play-overlay">
+              <button type="button" id="btn-play-memories" class="btn-play-memories pulse-glow" aria-label="Play Our Memories">
+                <span class="play-icon-triangle">▶</span>
+                <span class="play-btn-text">Play Our Memories</span>
+              </button>
+            </div>
+
+            <!-- Custom Scrapbook Media Controls Bar -->
+            <div class="scrapbook-video-controls" id="scrapbook-video-controls">
+              <button type="button" class="vid-ctrl-btn" id="vid-btn-playpause" aria-label="Play or Pause">
+                <span id="vid-icon-playpause">▶</span>
+              </button>
+              
+              <div class="vid-progress-wrapper">
+                <input type="range" id="vid-progress-bar" class="vid-progress-bar" min="0" max="100" value="0" step="0.1" aria-label="Video scrubber">
+                <div class="vid-progress-fill" id="vid-progress-fill"></div>
+              </div>
+
+              <span class="vid-time-display" id="vid-time-display">0:00 / 0:00</span>
+
+              <button type="button" class="vid-ctrl-btn" id="vid-btn-mute" aria-label="Mute or Unmute">
+                <span id="vid-icon-mute">🔊</span>
+              </button>
+
+              <button type="button" class="vid-ctrl-btn" id="vid-btn-fullscreen" aria-label="Toggle Fullscreen">
+                <span id="vid-icon-fullscreen">⛶</span>
+              </button>
+            </div>
+
+          </div>
+
+          <!-- Bottom Film Perforations Decor -->
+          <div class="film-strip-edge film-strip-bottom" aria-hidden="true">
+            <span class="sprocket"></span><span class="sprocket"></span><span class="sprocket"></span>
+            <span class="sprocket"></span><span class="sprocket"></span><span class="sprocket"></span>
+            <span class="sprocket"></span><span class="sprocket"></span><span class="sprocket"></span>
+          </div>
+
+          <!-- Change/Replace Video Option Badge for easy local customization -->
+          <label class="replace-video-badge" title="Tap to select or change your memories video">
+            📹 Change Video File
+            <input type="file" accept="video/*" id="video-picker-input-main" class="custom-video-input" />
+          </label>
+
+        </div>
+
+        <!-- Video Post-Playback Emotional Message & Continue Reveal -->
+        <div id="video-climax-card" class="video-climax-card" style="display: none;">
+          
+          <div class="emotional-message-box">
+            <p class="emotional-line line-1" id="climax-msg-1">
+              That was only a few of our memories... 🥹💗
+            </p>
+            <p class="emotional-line line-2" id="climax-msg-2">
+              There are still a million more memories I want to make with you, Amma.
+            </p>
+          </div>
+
+          <div class="video-continue-actions" id="video-continue-actions">
+            <button id="btn-video-replay" class="secondary-btn cute-replay-btn" title="Watch video again">
+              <span>🔄 Replay Movie</span>
+            </button>
+
+            <button id="btn-video-to-hug" class="primary-btn hug-continue-btn pulse-hover">
+              <span>🧸 Continue to Your Virtual Hug</span>
+            </button>
+          </div>
+
+        </div>
+
+        <div class="doodle-flowers-decor">🌸 🌿 🎞️ 🌿 🌸</div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         PAGE 6: VIRTUAL HUG WITH TWO TEDDY BEARS
+         ========================================== -->
+    <section id="page-6" class="page-view" aria-labelledby="p6-heading">
+      <div class="scrapbook-card page-card hug-scrapbook-card animate-fade-scale">
+        <div class="washi-tape tape-top-center washi-pink-dots"></div>
+        
+        <div class="hug-scene-stage">
+          <!-- Animated Teddy Bear Duo -->
+          <div class="hug-bears-container" id="hug-bears-container">
+            <div class="bear-avatar bear-left" id="bear-left">
+              <span class="bear-emoji">🧸</span>
+              <span class="bear-label">Me</span>
+            </div>
+            <div class="hug-heart-burst" id="hug-heart-burst">
+              <span class="bursting-heart">💖</span>
+              <span class="bursting-sparkle">✨</span>
+              <span class="bursting-sparkle-sub">🌸</span>
+            </div>
+            <div class="bear-avatar bear-right" id="bear-right">
+              <span class="bear-emoji">🧸</span>
+              <span class="bear-label">Amma</span>
+            </div>
+          </div>
+          <div class="hug-aura-glow"></div>
+        </div>
+
+        <h1 id="p6-heading" class="handwritten-title hug-title">Here is your virtual hug, Amma. 🧸💗</h1>
+        
+        <div class="hug-subtext-box">
+          <p class="hug-line">For every hug you've given me...</p>
+          <p class="hug-line bold-rose">here's one coming right back to you. ❤️</p>
+        </div>
+
+        <div class="hug-buttons-group">
+          <button id="btn-send-extra-hug" class="secondary-btn cute-hug-btn">
+            <span>Send Another Tight Hug 🫂✨</span>
+          </button>
+          
+          <button id="btn-hug-next" class="primary-btn pulse-hover">
+            <span>And One Last Thing... 🎂</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         PAGE 7: INTERACTIVE BIRTHDAY CAKE & GRAND REVEAL
+         ========================================== -->
+    <section id="page-7" class="page-view" aria-labelledby="p7-cake-heading">
+      
+      <!-- STAGE A: Interactive 360 Rotating Cake & Candle Blowing Experience -->
+      <div class="scrapbook-card page-card cake-stage-card animate-fade-scale" id="cake-interactive-stage">
+        <div class="washi-tape tape-top-center washi-gold"></div>
+        
+        <h1 id="p7-cake-heading" class="handwritten-title wish-title">Amma, make a wish... 🎂💗</h1>
+        <p class="sweet-subtitle">Close your eyes, make the sweetest wish, and blow out the candles! 🕯️✨</p>
+
+        <!-- 3D Rotating Cake Stage -->
+        <div class="cake-stage-wrapper">
+          <div class="cake-spotlight-aura"></div>
+          
+          <!-- Orbiting Mini Floating Hearts around Cake -->
+          <div class="orbiting-hearts-wrap">
+            <span class="orbit-heart heart-1">💖</span>
+            <span class="orbit-heart heart-2">💕</span>
+            <span class="orbit-heart heart-3">🌸</span>
+            <span class="orbit-heart heart-4">✨</span>
+            <span class="orbit-heart heart-5">❤️</span>
+          </div>
+
+          <!-- 360 Rotating Cake Structure -->
+          <div class="cake-3d-scene" id="cake-3d-scene">
+            <div class="cake-rotator" id="cake-rotator">
+              
+              <!-- 5 Realistic Birthday Candles with Animated Flames -->
+              <div class="candles-cluster">
+                
+                <!-- Candle 1 -->
+                <div class="realistic-candle candle-pos-1" id="candle-1">
+                  <div class="flame-element flame-1" id="flame-1">
+                    <div class="flame-inner"></div>
+                    <div class="flame-glow-halo"></div>
+                  </div>
+                  <div class="smoke-trail" id="smoke-1"></div>
+                  <div class="candle-wick"></div>
+                  <div class="candle-pillar stripe-pink"></div>
+                </div>
+
+                <!-- Candle 2 -->
+                <div class="realistic-candle candle-pos-2" id="candle-2">
+                  <div class="flame-element flame-2" id="flame-2">
+                    <div class="flame-inner"></div>
+                    <div class="flame-glow-halo"></div>
+                  </div>
+                  <div class="smoke-trail" id="smoke-2"></div>
+                  <div class="candle-wick"></div>
+                  <div class="candle-pillar stripe-gold"></div>
+                </div>
+
+                <!-- Candle 3 (Center) -->
+                <div class="realistic-candle candle-pos-3" id="candle-3">
+                  <div class="flame-element flame-3" id="flame-3">
+                    <div class="flame-inner"></div>
+                    <div class="flame-glow-halo"></div>
+                  </div>
+                  <div class="smoke-trail" id="smoke-3"></div>
+                  <div class="candle-wick"></div>
+                  <div class="candle-pillar stripe-rose"></div>
+                </div>
+
+                <!-- Candle 4 -->
+                <div class="realistic-candle candle-pos-4" id="candle-4">
+                  <div class="flame-element flame-4" id="flame-4">
+                    <div class="flame-inner"></div>
+                    <div class="flame-glow-halo"></div>
+                  </div>
+                  <div class="smoke-trail" id="smoke-4"></div>
+                  <div class="candle-wick"></div>
+                  <div class="candle-pillar stripe-gold"></div>
+                </div>
+
+                <!-- Candle 5 -->
+                <div class="realistic-candle candle-pos-5" id="candle-5">
+                  <div class="flame-element flame-5" id="flame-5">
+                    <div class="flame-inner"></div>
+                    <div class="flame-glow-halo"></div>
+                  </div>
+                  <div class="smoke-trail" id="smoke-5"></div>
+                  <div class="candle-wick"></div>
+                  <div class="candle-pillar stripe-pink"></div>
+                </div>
+
+              </div>
+
+              <!-- Layered Birthday Cake Graphic Body -->
+              <div class="cake-body-layers">
+                <!-- Top Frosting Cream Tier -->
+                <div class="cake-tier top-tier">
+                  <div class="tier-frosting-top">
+                    <span class="cream-berry">🍓</span>
+                    <span class="cream-berry">🌸</span>
+                    <span class="cream-berry">🍓</span>
+                    <span class="cream-berry">🌸</span>
+                    <span class="cream-berry">🍓</span>
+                  </div>
+                  <div class="tier-side pink-cream">
+                    <div class="frosting-drips"></div>
+                  </div>
+                </div>
+
+                <!-- Bottom Base Tier -->
+                <div class="cake-tier bottom-tier">
+                  <div class="tier-frosting-top-bottom">
+                    <span class="pearl-dot"></span>
+                    <span class="pearl-dot"></span>
+                    <span class="pearl-dot"></span>
+                    <span class="pearl-dot"></span>
+                  </div>
+                  <div class="tier-side rose-cream">
+                    <div class="cream-ribbon-decor">💖 Happy Birthday Amma 💖</div>
+                  </div>
+                </div>
+
+                <!-- Cake Plate / Stand -->
+                <div class="cake-golden-stand"></div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Wind Gust FX Overlay -->
+          <div class="wind-gust-layer" id="wind-gust-layer">
+            <span class="wind-line line-1">💨</span>
+            <span class="wind-line line-2">🍃</span>
+            <span class="wind-line line-3">💨</span>
+          </div>
+        </div>
+
+        <!-- Blowing Action Buttons & Optional Mic Support -->
+        <div class="blowing-action-wrap">
+          <button id="btn-blow-candles" class="primary-btn blow-btn pulse-hover">
+            <span>🌬️ Blow the Candles</span>
+          </button>
+          
+          <button id="btn-mic-blow" class="mic-toggle-badge" title="Enable microphone to blow on the candles">
+            <span id="mic-status-icon">🎙️</span>
+            <span id="mic-status-text">Or tap to blow into microphone</span>
+          </button>
+        </div>
+
+        <p id="blowing-feedback-msg" class="blowing-status-text" aria-live="polite"></p>
+      </div>
+
+      <!-- STAGE B: Revealed Grand Final Birthday Message -->
+      <div class="scrapbook-card page-card final-reveal-card" id="final-reveal-stage" style="display: none;">
+        <div class="washi-tape tape-top-center washi-floral"></div>
+        <div class="pressed-flower-decor flower-top-left">🌸</div>
+        <div class="pressed-flower-decor flower-top-right">🌸</div>
+        
+        <div class="triumphant-header-icon">
+          <span class="sparkling-crown">👑 🎂 💖</span>
+        </div>
+
+        <h1 class="handwritten-title grand-final-title">🎂 HAPPY BIRTHDAY, AMMA! 🎂</h1>
+        
+        <div class="final-quote-block">
+          <p class="final-emotional-msg">
+            You are my home,<br>
+            my strength,<br>
+            my happiness,<br>
+            and my forever person. ❤️
+          </p>
+        </div>
+
+        <div class="big-handwritten-love">
+          <span>I LOVE YOU SO MUCH! 🫶🏻💗</span>
+        </div>
+
+        <div class="telugu-final-devotion">
+          <p class="telugu-climax-text">నువ్వే నా ప్రపంచం. ❤️</p>
+        </div>
+
+        <div class="floating-love-cluster">
+          <span class="heart-item">💗</span>
+          <span class="heart-item">💕</span>
+          <span class="heart-item">❤️</span>
+          <span class="heart-item">💖</span>
+        </div>
+
+        <div class="final-actions">
+          <button id="btn-confetti-blast" class="secondary-btn celebration-btn">
+            <span>🎉 Shower More Love & Confetti 💕</span>
+          </button>
+          <button id="btn-replay" class="replay-btn" title="Start experience again">
+            <span>🔄 Experience Again</span>
+          </button>
+        </div>
+
+        <footer class="loving-footer">
+          <p>Handmade with all my love in the world, just for my Amma. 🌸</p>
+        </footer>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- QR Code Modal to Open on Any Phone -->
+  <div id="qr-modal" class="qr-modal" aria-hidden="true">
+    <div class="modal-backdrop-blur"></div>
+    <div class="qr-modal-card animate-fade-scale">
+      <button id="qr-modal-close" class="modal-close" aria-label="Close QR modal">✕</button>
+      <div class="washi-tape tape-top-center washi-gold"></div>
+      
+      <div class="qr-modal-header">
+        <span class="qr-badge-icon">📱✨</span>
+        <h2 class="qr-modal-title">Open on Any Phone</h2>
+        <p class="qr-modal-subtitle">Scan this QR code with your phone's camera to open Amma's memory book! 💗</p>
+      </div>
+
+      <div class="qr-canvas-wrapper">
+        <canvas id="qr-canvas" width="220" height="220" class="qr-canvas"></canvas>
+        <div class="qr-heart-badge">💖</div>
+      </div>
+
+      <div class="qr-url-box">
+        <input type="text" id="qr-url-input" class="qr-url-text" readonly value="http://localhost:8080" />
+        <button type="button" id="btn-copy-url" class="btn-copy-url" title="Copy website link">📋 Copy</button>
+      </div>
+
+      <p class="qr-wifi-tip">💡 <strong>Tip:</strong> Ensure your phone is connected to the same Wi-Fi network.</p>
+    </div>
+  </div>
+
+  <!-- Photo Lightbox Modal for Full Screen Image Viewing with Scrapbook Frame & Heart Burst -->
+  <div id="photo-modal" class="photo-modal" aria-hidden="true">
+    <div class="modal-backdrop-blur"></div>
+    <div class="modal-polaroid-container" id="modal-container">
+      <button id="modal-close-btn" class="modal-close" aria-label="Close photo preview">✕</button>
+      <div class="wooden-clothespin modal-peg">
+        <span class="peg-wood"></span>
+        <span class="peg-metal-spring"></span>
+      </div>
+      <div class="washi-tape washi-corner washi-pink-dots"></div>
+      
+      <div class="modal-img-wrapper">
+        <img id="modal-img" src="" alt="Enlarged Memory Photo" class="modal-img">
+        <div class="modal-heart-pop" id="modal-heart-pop">💖</div>
+      </div>
+      <div class="modal-caption-wrap">
+        <p id="modal-caption" class="modal-caption"></p>
+        <p id="modal-subcaption" class="modal-subcaption"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confetti Canvas -->
+  <canvas id="confetti-canvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Application Script -->
+  <script src="script.js"></script>
+</body>
+</html>
